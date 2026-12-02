@@ -1,0 +1,59 @@
+
+# UNIVERSIDAD NACIONAL ABIERTA Y A DISTANCIA - UNAD
+# Programa: Ingeniería en Inteligencia Artificial y Ciencia de Datos
+# Curso: Fundamentos de Programación
+# Estudiante: Sharon Juliana Urbina Vega
+# Actividad: Fase 5 - Evaluación Final POA
+# Anexo 4: Problema 3 - Control de inventario
+# Grupo : 213022A_2204
+
+# Programa para el control de inventario y reabastecimiento
+
+
+# Matriz con la información de los artículos:
+# [Código, Nombre, Stock actual, Stock mínimo requerido]
+
+inventario = [
+    [101, "Arroz", 10, 20],
+    [102, "Azúcar", 25, 15],
+    [103, "Aceite", 5, 12],
+    [104, "Leche", 8, 18],
+    [105, "Café", 30, 25]
+]
+
+
+# Función para calcular la cantidad que se debe pedir
+
+def calcular_reabastecimiento(stock_actual, stock_minimo):
+
+    if stock_actual < stock_minimo:
+        cantidad_pedir = stock_minimo - stock_actual
+    else:
+        cantidad_pedir = 0
+
+    return cantidad_pedir
+
+
+# Mostrar el informe de reabastecimiento
+
+print("========================================")
+print("          INFORME DE INVENTARIO")
+print("========================================")
+
+for articulo in inventario:
+
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad = calcular_reabastecimiento(
+        stock_actual, stock_minimo
+    )
+
+    print("Artículo:", nombre)
+    print("Código:", codigo)
+    print("Stock actual:", stock_actual)
+    print("Stock mínimo:", stock_minimo)
+    print("Cantidad a solicitar:", cantidad)
+    print("----------------------------------------")
